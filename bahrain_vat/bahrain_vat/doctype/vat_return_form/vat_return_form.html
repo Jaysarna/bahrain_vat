@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>VAT Return Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 0;
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #000;
+            padding: 15px;
+        }
+        
+        .form-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-decoration: underline;
+        }
+        
+        .company-section {
+            margin-bottom: 20px;
+        }
+        
+        .company-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+        
+        .company-table td {
+            padding: 5px;
+            vertical-align: top;
+        }
+        
+        .company-table .label {
+            font-weight: bold;
+            width: 120px;
+        }
+        
+        .company-table .value {
+            border-bottom: 1px solid #000;
+            min-width: 200px;
+            padding: 2px 5px;
+        }
+        
+        .company-table .period-label {
+            font-weight: bold;
+            width: 120px;
+        }
+        
+        .company-table .period-value {
+            border-bottom: 1px solid #000;
+            min-width: 200px;
+            padding: 2px 5px;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+            text-decoration: underline;
+        }
+        
+        .vat-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .vat-table th {
+            background-color: #f0f0f0;
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .vat-table td {
+            border: 1px solid #000;
+            padding: 5px;
+            text-align: right;
+        }
+        
+        .vat-table td.description {
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .vat-table td:first-child {
+            text-align: left;
+            width: 50%;
+        }
+        
+        .vat-table td:nth-child(2),
+        .vat-table td:nth-child(3),
+        .vat-table td:nth-child(4) {
+            width: 16.67%;
+            text-align: right;
+        }
+        
+        .summary-section {
+            margin-top: 20px;
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .summary-table td {
+            border: 1px solid #000;
+            padding: 5px;
+        }
+        
+        .summary-table td.description {
+            text-align: left;
+            font-weight: bold;
+            width: 70%;
+        }
+        
+        .summary-table td.amount {
+            text-align: right;
+            width: 30%;
+        }
+        
+        .empty-cell {
+            height: 20px;
+        }
+        
+        .negative-value {
+            color: red;
+        }
+        
+        .total-row {
+            font-weight: bold;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-title">VAT Return Form</div>
+        
+        <!-- Company Information Section -->
+        <div class="company-section">
+            <table class="company-table">
+                <tr>
+                    <td class="label">Company Name:</td>
+                    <td class="value">{{ doc.company_name or "" }}</td>
+                    <td class="period-label">Tax Return period:</td>
+                    <td class="period-value">{{ doc.tax_period_from or "" }} - {{ doc.tax_period_to or "" }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Address:</td>
+                    <td class="value">{{ doc.company_address or "" }}</td>
+                    <td class="period-label">Tel:</td>
+                    <td class="period-value">{{ doc.phone or "" }}</td>
+                </tr>
+                <tr>
+                    <td class="label">TRN:</td>
+                    <td class="value">{{ doc.trn or "" }}</td>
+                    <td class="period-label">Fax:</td>
+                    <td class="period-value">{{ doc.fax or "" }}</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- VAT on Sales Section -->
+        <div class="section-title">VAT on Sales</div>
+        <table class="vat-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Adjustment/Apportionment (BHD)</th>
+                    <th>VAT Amount (BHD)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="description">1- Standard rated Sales:</td>
+                    <td>{{ "{:,.3f}".format(doc.standard_rated_sales_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.standard_rated_sales_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.standard_rated_sales_vat or 0) }}</td>
+                </tr>
+                <tr>
+                    <td class="description">2- Sales to customers in VAT implementing GCC countries:</td>
+                    <td>{{ "{:,.3f}".format(doc.sales_gcc_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.sales_gcc_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.sales_gcc_vat or 0) if doc.sales_gcc_vat else "" }}</td>
+                </tr>
+                <tr>
+                    <td class="description">3- Sales subject to domestic reverse charge mechanism:</td>
+                    <td>{{ "{:,.3f}".format(doc.sales_reverse_charge_amount or 0) if doc.sales_reverse_charge_amount else "" }}</td>
+                    <td>{{ "{:,.3f}".format(doc.sales_reverse_charge_adjustment or 0) if doc.sales_reverse_charge_adjustment else "" }}</td>
+                    <td>{{ "{:,.3f}".format(doc.sales_reverse_charge_vat or 0) if doc.sales_reverse_charge_vat else "" }}</td>
+                </tr>
+                <tr>
+                    <td class="description">4- Zero rated domestic sales:</td>
+                    <td>{{ "{:,.3f}".format(doc.zero_rated_sales_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.zero_rated_sales_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.zero_rated_sales_vat or 0) if doc.zero_rated_sales_vat else "" }}</td>
+                </tr>
+                <tr>
+                    <td class="description">5- Exports:</td>
+                    <td>{{ "{:,.3f}".format(doc.exports_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.exports_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.exports_vat or 0) if doc.exports_vat else "" }}</td>
+                </tr>
+                <tr>
+                    <td class="description">6- Exempt sales:</td>
+                    <td>{{ "{:,.3f}".format(doc.exempt_sales_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.exempt_sales_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.exempt_sales_vat or 0) if doc.exempt_sales_vat else "" }}</td>
+                </tr>
+                <tr class="total-row">
+                    <td class="description">7- Total Sales:</td>
+                    <td>{{ "{:,.3f}".format(doc.total_sales_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.total_sales_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.total_sales_vat or 0) }}</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- VAT on Purchases Section -->
+        <div class="section-title">VAT on Purchases</div>
+        <table class="vat-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Adjustment/Apportionment (BHD)</th>
+                    <th>VAT Amount (BHD)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="description">8- Standard rated domestic purchases:</td>
+                    <td>{{ "{:,.3f}".format(doc.standard_rated_purchases_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.standard_rated_purchases_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.standard_rated_purchases_vat or 0) }}</td>
+                </tr>
+                <tr>
+                    <td class="description">9- Imports subject to VAT either paid at customs or deferred:</td>
+                    <td>{{ "{:,.3f}".format(doc.imports_vat_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.imports_vat_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.imports_vat_vat or 0) }}</td>
+                </tr>
+                <tr>
+                    <td class="description">10- Imports subject to VAT accounted for through reverse charge mechanism:</td>
+                    <td>{{ "{:,.3f}".format(doc.imports_reverse_charge_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.imports_reverse_charge_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.imports_reverse_charge_vat or 0) }}</td>
+                </tr>
+                <tr>
+                    <td class="description">11- Purchases subject to domestic reverse charge mechanism:</td>
+                    <td>{{ "{:,.3f}".format(doc.purchases_reverse_charge_amount or 0) if doc.purchases_reverse_charge_amount else "" }}</td>
+                    <td>{{ "{:,.3f}".format(doc.purchases_reverse_charge_adjustment or 0) if doc.purchases_reverse_charge_adjustment else "" }}</td>
+                    <td>{{ "{:,.3f}".format(doc.purchases_reverse_charge_vat or 0) if doc.purchases_reverse_charge_vat else "" }}</td>
+                </tr>
+                <tr>
+                    <td class="description">12- Purchases from non-registered suppliers, Zero - rated/ exempt purchases:</td>
+                    <td>{{ "{:,.3f}".format(doc.non_registered_purchases_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.non_registered_purchases_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.non_registered_purchases_vat or 0) if doc.non_registered_purchases_vat else "" }}</td>
+                </tr>
+                <tr class="total-row">
+                    <td class="description">13- Total Purchases:</td>
+                    <td>{{ "{:,.3f}".format(doc.total_purchases_amount or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.total_purchases_adjustment or 0) }}</td>
+                    <td>{{ "{:,.3f}".format(doc.total_purchases_vat or 0) }}</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- Summary Section -->
+        <div class="summary-section">
+            <table class="summary-table">
+                <tbody>
+                    <tr>
+                        <td class="description">14- Total VAT due for current period:</td>
+                        <td class="amount">{{ "{:,.3f}".format(doc.total_vat_due or 0) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="description">15- Corrections from previous period (betweenBHD+-5000):</td>
+                        <td class="amount">{{ "{:,.3f}".format(doc.corrections_previous_period or 0) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="description">16- VAT credit carried forward from previous period(s):</td>
+                        <td class="amount">{{ "{:,.3f}".format(doc.vat_credit_carried_forward or 0) }}</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td class="description">17Net VAT due (or reclaimed):</td>
+                        <td class="amount">{{ "{:,.3f}".format(doc.net_vat_due or 0) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

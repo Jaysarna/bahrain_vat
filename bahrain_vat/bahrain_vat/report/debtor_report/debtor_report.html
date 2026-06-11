@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        .print-format td, .print-format th {
+            padding: 3px !important;
+        }
+        .print-format {
+            font-size: 10px; 
+            padding: 0.20in;
+        }
+        .table > caption + thead > tr:first-child > th, .table > colgroup + thead > tr:first-child > th, .table > thead:first-child > tr:first-child > th, .table > caption + thead > tr:first-child > td, .table > colgroup + thead > tr:first-child > td, .table > thead:first-child > tr:first-child > td {
+            border-top: 0;
+            border: 1px solid;
+        }
+        .print-format .table-bordered td, .print-format .table-bordered th {
+            border: 1px solid #030303;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table, .table th, .table td {
+            border: 1px solid #000; /* Black table borders */
+        }
+        .table th {
+            padding: 5px;
+            text-align: left;
+            font-weight: bold;
+            color: #000; /* Black column header text */
+        }
+        .table td {
+            padding: 5px;
+            text-align: left;
+            color: #000; /* Black table text */
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .text-muted {
+            color: #6c757d;
+        }
+        .indented-bold {
+            font-weight: bold;
+            padding: 1px;
+        }
+    </style>
+</head>
+
+<body>
+<br>
+
+<p style="text-align: center; font-size: 20px;"><b>Statement of Account as on {{ frappe.datetime.str_to_user(filters.to_date) }}</b></p>
+
+<table style="width: 100%; border: 1px solid black; border-collapse: collapse;">
+    <tr>
+        <!-- Left Side (Customer Information) -->
+        <td style="width: 75%; vertical-align: top; padding: 10px; border-right: 1px solid black;">
+            <table style="width: 100%;">
+                <tr>
+                    <td><b>To,</b></td>
+                    <td>
+                        {% if filters.customer_full_name %}
+                            <b>{{ filters.customer_full_name }}</b>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        {% if data %}
+                            {% for entry in data %}
+                                {% if entry.address %}
+                                   <b>{{ entry.address }}</b>
+                                    {% break %}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Tel:</b></td>
+                    <td>
+                        {% if data %}
+                            {% for entry in data %}
+                                {% if entry.contact %}
+                                   <b>{{ entry.contact }}</b>
+                                    {% break %}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+        </td>
+
+        <!-- Right Side (Date Range) -->
+        <td style="width: 25%; vertical-align: top; padding: 10px; text-align: right;">
+            <table style="width: 100%;">
+                {% if filters.from_date %}
+                <tr>
+                    <td style="text-align: left;"><b>From Date</b></td>
+                    <td>:</td>
+                    <td><b>{{ frappe.datetime.str_to_user(filters.from_date) }}</b></td>
+                </tr>
+                {% endif %}
+                {% if filters.to_date %}
+                <tr>
+                    <td style="text-align: left;"><b>To Date</b></td>
+                    <td>:</td>
+                    <td><b>{{ frappe.datetime.str_to_user(filters.to_date) }}</b></td>
+                </tr>
+                {% endif %}
+                {% let totalBalance = 0; %}
+                <!-- <tr>
+                    <td style="text-align: left;"><b>Total Balance</b></td>
+                    <td>:</td>
+                    <td><b>{{ totalBalance.toFixed(3) }}</b></td>
+                </tr> -->
+            </table>
+        </td>
+    </tr>
+</table>
+
+<!----------------------------------------------->
+
+{% let currencies = {}; %}
+
+<!-- Group data by currency, skip rows where currency is None or empty -->
+{% for (let i = 0; i < data.length; i++) { %}
+    {% let currency = data[i].transaction_currency; %}
+    {% if (currency && currency.trim() !== '') { %}
+        {% if (!currencies[currency]) { currencies[currency] = []; } %}
+        {% currencies[currency].push(data[i]); %}
+    {% } %}
+{% } %}
+
+<!-- Loop through each currency and create a table -->
+{% for (let currency in currencies) { %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th style="text-align: center;">{%= __("NO") %}</th>
+                <th style="text-align: center;">{%= __("INV.DATE") %}</th>
+                <th style="text-align: center;">{%= __("INV.AGE") %}</th>
+                <th style="text-align: center;">{%= __("INV.NO") %}</th>
+                <th style="text-align: center;">{%= __("REF.NO") %}</th>
+                {% if filters.show_description %}
+                    <th style="width: 20%">{%= __("Description") %}</th>
+                {% endif %}
+                <th style="text-align: center;">{%= __("DEBIT") %} <br>({%= currency %})</th>
+                <th style="text-align: center;">{%= __("CREDIT") %} <br>({%= currency %})</th>
+                <th style="text-align: center;">{%= __("BALANCE") %} <br>({%= currency %})</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% let totalBalance = 0; %}
+            {% let totalDebit = 0; %}
+            {% let totalCredit = 0; %}
+
+            {% for (let i = 0; i < currencies[currency].length; i++) { %}
+                <tr>
+                    <td style="text-align: center;">{{i+1}}</td>
+                    <td style="text-align: center;">{{ currencies[currency][i].posting_date || '' }}</td>
+                    <td style="text-align: center;">{{ currencies[currency][i].inv_age || 0 }}</td>
+                    <td style="text-align: center;">{{ currencies[currency][i].voucher_no || '' }}</td>
+                    <td style="text-align: center;">{{ currencies[currency][i].sales_doc || '' }}</td>
+                    {% if filters.show_description %}
+                        <td>{{ currencies[currency][i].remarks_s || '' }}</td>
+                    {% endif %}
+                    <td style="text-align: center;">{{ currencies[currency][i].debit_in_transaction_currency || 0 }}</td>
+                    <td style="text-align: center;">{{ currencies[currency][i].credit_in_transaction_currency || 0 }}</td>
+                    <td style="text-align: center;">{{ currencies[currency][i].cumulative_balance || 0 }}</td>
+                </tr>
+
+                {% totalBalance += parseFloat(currencies[currency][i].balance.replace(/,/g, '')) || 0; %}
+                {% totalDebit += parseFloat(currencies[currency][i].debit_in_transaction_currency.replace(/,/g, '')) || 0; %}
+                {% totalCredit += parseFloat(currencies[currency][i].credit_in_transaction_currency.replace(/,/g, '')) || 0; %}
+            {% } %}
+
+            <!-- Total balance row -->
+            <tr>
+                {% if filters.show_description %}
+                    <td colspan="6" class="text-right" style="text-align: right;"><strong>Total Balance:</strong></td>
+                {% else %}
+                    <td colspan="5" class="text-right" style="text-align: right;"><strong>Total Balance:</strong></td>
+                {% endif %}
+                <td style="text-align: center;"><b>{{ totalDebit.toFixed(3) }}</b></td>
+                <td style="text-align: center;"><b>{{ totalCredit.toFixed(3) }}</b></td>
+                <td style="text-align: center;"><b>{{ totalBalance.toFixed(3) }}</b></td>
+            </tr>
+        </tbody>
+    </table>
+    <table style="width: 100%; border: 1px solid black; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <td style="text-align: center; border: 1px solid black; font-weight: bold;">0 - 30 Days</td>
+                <td style="text-align: center; border: 1px solid black; font-weight: bold;">31 - 60 Days</td>
+                <td style="text-align: center; border: 1px solid black; font-weight: bold;">61 - 90 Days</td>
+                <td style="text-align: center; border: 1px solid black; font-weight: bold;">91 - 120 Days</td>
+                <td style="text-align: center; border: 1px solid black; font-weight: bold;">121 - 150 Days</td>
+                <td style="text-align: center; border: 1px solid black; font-weight: bold;">151 - 180 Days</td>
+                <td style="text-align: center; border: 1px solid black; font-weight: bold;">181 - 360 Days</td>
+                <td style="text-align: center; border: 1px solid black; font-weight: bold;">>360 Days</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                {% let ageing_ranges = [
+                    {"label": "0-30", "min": 0, "max": 30},
+                    {"label": "31-60", "min": 31, "max": 60},
+                    {"label": "61-90", "min": 61, "max": 90},
+                    {"label": "91-120", "min": 91, "max": 120},
+                    {"label": "121-150", "min": 121, "max": 150},
+                    {"label": "151-180", "min": 151, "max": 180},
+                    {"label": "181-360", "min": 181, "max": 360},
+                    {"label": ">360", "min": 361, "max": null}
+                ]; %}
+
+                {% for (let range of ageing_ranges) { %}
+                    {% let range_total = 0; %}
+                    {% for (let i = 0; i < currencies[currency].length; i++) { %}
+                        {% let age = currencies[currency][i].inv_age || 0; %}
+                        {% if ((range.max === null && age >= range.min) || (age >= range.min && age <= range.max)) { %}
+                            {% range_total += parseFloat(currencies[currency][i].balance.replace(/,/g, '')) || 0; %}
+                        {% } %}
+                    {% } %}
+                    <td style="text-align: center; border: 1px solid black; font-weight: bold;">{{ range_total.toFixed(3) }}</td>
+                {% } %}
+            </tr>
+        </tbody>
+    </table>
+{% } %}
+
+
+</body>
+
+</html>

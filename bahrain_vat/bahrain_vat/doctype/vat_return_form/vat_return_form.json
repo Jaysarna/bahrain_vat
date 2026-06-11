@@ -1,0 +1,478 @@
+{
+    "actions": [],
+    "allow_rename": 1,
+    "autoname": "format:VRF-{MM}-{YY}-{#####}",
+    "creation": "2025-10-25 10:06:24.826527",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+     "company_info_section",
+     "company",
+     "tax_period_from",
+     "trn",
+     "column_break_1",
+     "company_name",
+     "tax_period_to",
+     "change_auto_fetched_data",
+     "vat_sales_section",
+     "standard_rated_sales_amount",
+     "sales_gcc_amount",
+     "sales_reverse_charge_amount",
+     "zero_rated_sales_amount",
+     "exports_amount",
+     "exempt_sales_amount",
+     "total_sales_amount",
+     "column_break_jnvk",
+     "standard_rated_sales_adjustment",
+     "sales_gcc_adjustment",
+     "sales_reverse_charge_adjustment",
+     "zero_rated_sales_adjustment",
+     "exports_adjustment",
+     "exempt_sales_adjustment",
+     "total_sales_adjustment",
+     "column_break_xkql",
+     "standard_rated_sales_vat",
+     "sales_gcc_vat",
+     "sales_reverse_charge_vat",
+     "zero_rated_sales_vat",
+     "exports_vat",
+     "exempt_sales_vat",
+     "total_sales_vat",
+     "vat_purchases_section",
+     "standard_rated_purchases_amount",
+     "imports_vat_amount",
+     "imports_reverse_charge_amount",
+     "purchases_reverse_charge_amount",
+     "non_registered_purchases_amount",
+     "total_purchases_amount",
+     "column_break_zdhv",
+     "standard_rated_purchases_adjustment",
+     "imports_vat_adjustment",
+     "imports_reverse_charge_adjustment",
+     "purchases_reverse_charge_adjustment",
+     "non_registered_purchases_adjustment",
+     "total_purchases_adjustment",
+     "column_break_vcvg",
+     "standard_rated_purchases_vat",
+     "imports_vat_vat",
+     "imports_reverse_charge_vat",
+     "purchases_reverse_charge_vat",
+     "non_registered_purchases_vat",
+     "total_purchases_vat",
+     "summary_section",
+     "total_vat_due",
+     "corrections_previous_period",
+     "vat_credit_carried_forward",
+     "net_vat_due",
+     "section_break_kxbs",
+     "amended_from"
+    ],
+    "fields": [
+     {
+      "fieldname": "company_info_section",
+      "fieldtype": "Section Break",
+      "label": "Company Information"
+     },
+     {
+      "fetch_from": "company.company_name",
+      "fieldname": "company_name",
+      "fieldtype": "Data",
+      "label": "Company Name"
+     },
+     {
+      "fetch_from": "company.tax_id",
+      "fieldname": "trn",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "TRN",
+      "reqd": 1
+     },
+     {
+      "fieldname": "tax_period_from",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Tax Return Period From",
+      "reqd": 1
+     },
+     {
+      "fieldname": "tax_period_to",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Tax Return Period To",
+      "reqd": 1
+     },
+     {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+     },
+     {
+      "fieldname": "vat_sales_section",
+      "fieldtype": "Section Break",
+      "label": "VAT on Sales"
+     },
+     {
+      "fieldname": "standard_rated_sales_amount",
+      "fieldtype": "Currency",
+      "label": "1- Standard rated Sales - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "standard_rated_sales_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "standard_rated_sales_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "sales_gcc_amount",
+      "fieldtype": "Currency",
+      "label": "2- Sales to customers in VAT implementing GCC countries - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "sales_gcc_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "sales_gcc_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "sales_reverse_charge_amount",
+      "fieldtype": "Currency",
+      "label": "3- Sales subject to domestic reverse charge mechanism - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "sales_reverse_charge_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "sales_reverse_charge_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "zero_rated_sales_amount",
+      "fieldtype": "Currency",
+      "label": "4- Zero rated domestic sales - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "zero_rated_sales_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "zero_rated_sales_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "exports_amount",
+      "fieldtype": "Currency",
+      "label": "5- Exports - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "exports_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "exports_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "exempt_sales_amount",
+      "fieldtype": "Currency",
+      "label": "6- Exempt sales - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "exempt_sales_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "exempt_sales_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "total_sales_amount",
+      "fieldtype": "Currency",
+      "label": "7- Total Sales - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "total_sales_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "total_sales_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "vat_purchases_section",
+      "fieldtype": "Section Break",
+      "label": "VAT on Purchases"
+     },
+     {
+      "fieldname": "standard_rated_purchases_amount",
+      "fieldtype": "Currency",
+      "label": "8- Standard rated domestic purchases - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "standard_rated_purchases_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "standard_rated_purchases_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "imports_vat_amount",
+      "fieldtype": "Currency",
+      "label": "9- Imports subject to VAT either paid at customs or deferred - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "imports_vat_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "imports_vat_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "imports_reverse_charge_amount",
+      "fieldtype": "Currency",
+      "label": "10- Imports subject to VAT accounted for through reverse charge mechanism - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "imports_reverse_charge_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "imports_reverse_charge_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "purchases_reverse_charge_amount",
+      "fieldtype": "Currency",
+      "label": "11- Purchases subject to domestic reverse charge mechanism - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "purchases_reverse_charge_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "purchases_reverse_charge_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "non_registered_purchases_amount",
+      "fieldtype": "Currency",
+      "label": "12- Purchases from non-registered suppliers, Zero - rated/ exempt purchases - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "non_registered_purchases_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "non_registered_purchases_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "total_purchases_amount",
+      "fieldtype": "Currency",
+      "label": "13- Total Purchases - Amount",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "total_purchases_adjustment",
+      "fieldtype": "Currency",
+      "label": "Adjustment/Apportionment (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "total_purchases_vat",
+      "fieldtype": "Currency",
+      "label": "VAT Amount (BHD)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "summary_section",
+      "fieldtype": "Section Break",
+      "label": "Summary"
+     },
+     {
+      "fieldname": "total_vat_due",
+      "fieldtype": "Currency",
+      "label": "14- Total VAT due for current period",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "corrections_previous_period",
+      "fieldtype": "Currency",
+      "label": "15- Corrections from previous period (betweenBHD+-5000)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "vat_credit_carried_forward",
+      "fieldtype": "Currency",
+      "label": "16- VAT credit carried forward from previous period(s)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "net_vat_due",
+      "fieldtype": "Currency",
+      "label": "17- Net VAT due (or reclaimed)",
+      "options": "BHD"
+     },
+     {
+      "fieldname": "section_break_kxbs",
+      "fieldtype": "Section Break"
+     },
+     {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Vat Return Form",
+      "print_hide": 1,
+      "read_only": 1,
+      "search_index": 1
+     },
+     {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1
+     },
+     {
+      "fieldname": "column_break_jnvk",
+      "fieldtype": "Column Break"
+     },
+     {
+      "fieldname": "column_break_xkql",
+      "fieldtype": "Column Break"
+     },
+     {
+      "fieldname": "column_break_zdhv",
+      "fieldtype": "Column Break"
+     },
+     {
+      "fieldname": "column_break_vcvg",
+      "fieldtype": "Column Break"
+     },
+     {
+      "default": "0",
+      "fieldname": "change_auto_fetched_data",
+      "fieldtype": "Check",
+      "label": "Change Auto fetched data"
+     }
+    ],
+    "grid_page_length": 50,
+    "index_web_pages_for_search": 1,
+    "is_submittable": 1,
+    "links": [],
+    "modified": "2025-10-27 08:49:13.443701",
+    "modified_by": "Administrator",
+    "module": "Bahrain Vat",
+    "name": "Vat Return Form",
+    "naming_rule": "Expression",
+    "owner": "Administrator",
+    "permissions": [
+     {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+     },
+     {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Accounts Manager",
+      "share": 1,
+      "write": 1
+     },
+     {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Accounts User",
+      "share": 1,
+      "write": 1
+     }
+    ],
+    "row_format": "Dynamic",
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": []
+   }
